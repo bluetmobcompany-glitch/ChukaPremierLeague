@@ -29,8 +29,8 @@ export default function App() {
   },[])
 
   if(authLoading) return <main className="cpl-startup">Loading Chuka Premier League…</main>
-  if(route.startsWith('#/invite/')) return <CPLInvitationPage user={user}/>
-  if(route.startsWith('#/transfer/')) return <CPLChairmanTransferPage user={user}/>
+  if((route.startsWith('#/invite/')||route.startsWith('#/cpl/invite/'))) return <CPLInvitationPage user={user}/>
+  if((route.startsWith('#/transfer/')||route.startsWith('#/cpl/transfer/'))) return <CPLChairmanTransferPage user={user}/>
   if(route==='#/dashboard'||route==='#/login') return <CPLChairmanDashboard user={user}/>
   return <PublicHome/>
 }
