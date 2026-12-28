@@ -21,7 +21,9 @@ function PublicHome() {
 export default function App() {
   const [user,setUser]=useState(null)
   const [authLoading,setAuthLoading]=useState(true)
-  const route=window.location.hash||'#/'
+  const [route,setRoute]=useState(window.location.hash||'#/')
+
+  useEffect(()=>{const sync=()=>setRoute(window.location.hash||'#/');window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[])
 
   useEffect(()=>{
     if(!firebaseReady||!auth){setAuthLoading(false);return}
